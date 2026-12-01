@@ -332,7 +332,9 @@ Based on guidelines from [AIclicks](https://aiclicks.io/guide) by Rokas Stankevi
 
 ### POST `/api/publish`
 
-Publishes a blog post to Sanity CMS.
+**Switched off on 1 Dec 2026: returns 410.** The blog is an archive; new writing is a Sanity `guide` shown at diabolai.com/guides. The description below is history.
+
+Published a blog post to Sanity CMS.
 
 **Headers**:
 ```

@@ -112,7 +112,7 @@ Airtable (Draft) → "Generate Draft" button → n8n AI Content Generator → Ai
 | Bi-Weekly Generator | `bzoowtpz5Xe5y7P1` | Auto-selects and generates posts |
 
 ### API Endpoints
-- `POST /api/publish` - Publishes posts to Sanity (accepts keywords)
+- `POST /api/publish` - Switched off 1 Dec 2026: returns 410. The blog is an archive; new writing is a Sanity `guide` shown at diabolai.com/guides
 - `GET /api/next-image` - Returns next available stock hero image
 - `GET /api/posts-for-linking` - Returns existing posts for internal linking
 - `POST /api/revalidate` - ISR cache revalidation webhook
