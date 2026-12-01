@@ -16,7 +16,7 @@ export default function PostList({
     : null;
 
   return (
-    <div className="group cursor-pointer transition-all duration-500 ease-in-out hover:-translate-y-1 hover:shadow-lifted aspect-square">
+    <div className="group cursor-pointer transition-[transform,box-shadow] duration-200 ease-out [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-lifted motion-reduce:transition-none motion-reduce:hover:translate-y-0 aspect-square">
       <div className="h-full rounded-md bg-white p-4 dark:bg-dark-background flex flex-col">
         <div
           className={cx(
@@ -51,7 +51,7 @@ export default function PostList({
           <div className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
             <CategoryLabel categories={post.categories} />
           </div>
-          <h2 className="mt-2 text-xl font-normal leading-snug tracking-wider text-near-black dark:text-gray-100">
+          <h2 className="mt-2 text-xl font-normal leading-snug tracking-wider text-ink dark:text-gray-100">
             <Link
               href={`/${pathPrefix ? `${pathPrefix}/` : ""}${
                 post.slug?.current
@@ -62,7 +62,7 @@ export default function PostList({
             </Link>
           </h2>
           {post.excerpt && (
-            <p className="mt-2 text-sm text-near-black/60 dark:text-white">
+            <p className="mt-2 text-sm text-ink/60 dark:text-white">
               {post.excerpt}
             </p>
           )}

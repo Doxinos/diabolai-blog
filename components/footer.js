@@ -1,15 +1,13 @@
 import Link from "next/link";
-import Image from "next/image";
+import Wordmark from "./wordmark";
 
 const footerLinks = {
-  Services: [
-    { label: "AI Voice", href: "https://www.diabolai.com/ai-voice" },
-    { label: "AI Video", href: "https://www.diabolai.com/ai-content" },
-  ],
-  Resources: [
-    { label: "Home", href: "https://www.diabolai.com/" },
-    { label: "FAQ", href: "https://www.diabolai.com/faq" },
-    { label: "Book a Call", href: "https://www.diabolai.com/" },
+  Diabol: [
+    { label: "Home", href: "https://diabolai.com/" },
+    { label: "Newsletter", href: "https://diabolai.com/blog" },
+    { label: "Workshop", href: "https://diabolai.com/workshop" },
+    { label: "About", href: "https://diabolai.com/about" },
+    { label: "Privacy", href: "https://diabolai.com/privacy" },
   ],
   Blog: [
     { label: "All Posts", href: "/" },
@@ -50,18 +48,14 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-oxford dark:border-t dark:border-white/10">
+    <footer className="bg-ink dark:border-t dark:border-white/10">
       <div className="max-w-screen-xl mx-auto px-8 py-16">
         <div className="grid md:grid-cols-4 gap-8">
           {/* Brand column */}
           <div>
             <Link href="https://www.diabolai.com">
-              <Image
-                src="/img/diabol-logo-white.png"
-                width={130}
-                height={26}
-                alt="Diabol AI"
-              />
+              <span className="sr-only">Diabol AI</span>
+              <Wordmark className="block w-[130px] h-auto text-white" />
             </Link>
             <p className="mt-4 text-sm text-white/60 font-display">
               AI voice and AI video for founders who want to show up everywhere without cloning themselves.
@@ -73,7 +67,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white/40 hover:text-orange transition-colors"
+                  className="text-white/40 hover:text-white transition-colors"
                   aria-label={social.label}>
                   {social.icon}
                 </a>
@@ -96,7 +90,7 @@ export default function Footer() {
                         target: "_blank",
                         rel: "noopener noreferrer",
                       })}
-                      className="text-white/70 text-sm font-display hover:text-orange transition-colors">
+                      className="text-white/70 text-sm font-display hover:text-white transition-colors">
                       {link.label}
                     </Link>
                   </li>

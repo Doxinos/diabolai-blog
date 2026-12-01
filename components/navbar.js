@@ -1,14 +1,14 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Wordmark from "./wordmark";
 import ThemeSwitch from "./themeSwitch";
 import { cx } from "@/utils/all";
 
 const navLinks = [
-  { label: "AI Voice", href: "https://www.diabolai.com/ai-voice" },
-  { label: "AI Video", href: "https://www.diabolai.com/ai-content" },
-  { label: "FAQ", href: "https://www.diabolai.com/faq" },
+  { label: "Newsletter", href: "https://diabolai.com/blog" },
+  { label: "Workshop", href: "https://diabolai.com/workshop" },
+  { label: "About", href: "https://diabolai.com/about" },
   { label: "Blog", href: "/" },
 ];
 
@@ -17,8 +17,10 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
+    // Passive and cheap: React skips the render when the value is unchanged.
     const handleScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -28,30 +30,16 @@ export default function Navbar() {
         "fixed top-6 left-1/2 -translate-x-1/2 z-50",
         "max-w-5xl w-[calc(100%-2rem)]",
         "rounded-full px-6 py-3",
-        "border transition-all duration-300",
+        "border transition-[background-color,border-color] duration-200 ease-out",
         scrolled
-          ? "bg-westar/80 backdrop-blur-md border-near-black/10 dark:bg-oxford/80 dark:border-white/10"
-          : "bg-westar border-near-black/10 dark:bg-oxford dark:border-white/10"
+          ? "bg-westar/80 backdrop-blur-md border-ink/10 dark:bg-ink/80 dark:border-white/10"
+          : "bg-westar border-ink/10 dark:bg-ink dark:border-white/10"
       )}>
       <div className="flex items-center justify-between">
         {/* Logo */}
-        <Link href="https://www.diabolai.com" className="shrink-0">
-          <Image
-            src="/img/diabol-logo-black.png"
-            width={130}
-            height={26}
-            alt="Diabol AI"
-            priority
-            className="dark:hidden"
-          />
-          <Image
-            src="/img/diabol-logo-white.png"
-            width={130}
-            height={26}
-            alt="Diabol AI"
-            priority
-            className="hidden dark:block"
-          />
+        <Link href="https://diabolai.com" className="shrink-0">
+          <span className="sr-only">Diabol AI</span>
+          <Wordmark className="block w-[130px] h-auto text-ink dark:text-white" />
         </Link>
 
         {/* Desktop nav links */}
@@ -64,7 +52,7 @@ export default function Navbar() {
                 target: "_blank",
                 rel: "noopener noreferrer",
               })}
-              className="text-sm font-display font-medium text-near-black/70 hover:text-near-black dark:text-white/70 dark:hover:text-white transition-colors">
+              className="text-sm font-display font-medium text-ink/70 hover:text-ink dark:text-white/70 dark:hover:text-white transition-colors">
               {link.label}
             </Link>
           ))}
@@ -73,17 +61,17 @@ export default function Navbar() {
         {/* Right side: CTA + theme toggle */}
         <div className="flex items-center space-x-3">
           <a
-            href="https://www.diabolai.com/"
+            href="https://diabolai.com/workshop"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex bg-near-black text-white rounded-full px-5 py-2 text-sm font-display font-semibold hover:bg-orange transition-colors">
+            className="hidden sm:inline-flex btn-primary bg-ink text-westar rounded-full px-5 py-2 text-sm font-display font-semibold transition">
             Book a Call
           </a>
           <ThemeSwitch />
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden p-1 text-near-black dark:text-white"
+            className="md:hidden p-1 text-ink dark:text-white"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -109,15 +97,15 @@ export default function Navbar() {
                 rel: "noopener noreferrer",
               })}
               onClick={() => setMobileOpen(false)}
-              className="text-sm font-display font-medium text-near-black/70 dark:text-white/70 hover:text-near-black dark:hover:text-white transition-colors">
+              className="text-sm font-display font-medium text-ink/70 dark:text-white/70 hover:text-ink dark:hover:text-white transition-colors">
               {link.label}
             </Link>
           ))}
           <a
-            href="https://www.diabolai.com/"
+            href="https://diabolai.com/workshop"
             target="_blank"
             rel="noopener noreferrer"
-            className="sm:hidden inline-flex justify-center bg-near-black text-white rounded-full px-5 py-2 text-sm font-display font-semibold hover:bg-orange transition-colors">
+            className="sm:hidden inline-flex justify-center btn-primary bg-ink text-westar rounded-full px-5 py-2 text-sm font-display font-semibold transition">
             Book a Call
           </a>
         </div>
