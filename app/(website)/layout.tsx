@@ -97,7 +97,14 @@ export default async function Layout({
       <body className="font-display text-near-black antialiased bg-westar dark:bg-dark-background dark:text-gray-400">
         <Providers>
           <GetNavbar {...settings} />
-          <main className="pt-24">{children}</main>
+          <main className="pt-24">
+            {/* The blog is an archive since 16 Nov 2026 (Peter). New writing lives in Diabol Guides. */}
+            <p className="mx-auto max-w-screen-lg px-5 pt-4 text-sm">
+              This blog is an archive. New guides live at{" "}
+              <a className="underline underline-offset-4" href="https://diabolai.com/guides">diabolai.com/guides</a>.
+            </p>
+            {children}
+          </main>
           <Footer />
         </Providers>
       </body>
