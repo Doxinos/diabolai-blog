@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This is the **Diabol AI blog** - a Next.js 16 + Sanity v5 JAMStack blog focused on AI transformation content for SMBs.
+This is the old **Diabol AI blog**, a Next.js 16 + Sanity v5 JAMStack site, kept online as an archive. Where new pieces go: see Company facts below.
 
 - **Live site**: https://blog.diabolai.com
 - **Sanity Studio**: https://blog.diabolai.com/studio
@@ -17,86 +17,21 @@ This is the **Diabol AI blog** - a Next.js 16 + Sanity v5 JAMStack blog focused 
 
 ---
 
-## Active Projects
+## Company facts: open the owner first (2026-12-14)
 
-### Blog-to-Video Pipeline (In Progress)
-**Goal**: Automatically generate video content from blog posts.
-
-**Status**: Planning phase - n8n automation work starting soon.
-
-#### Tech Stack Decisions
-| Component | Choice | Notes |
-|-----------|--------|-------|
-| Avatar | **HeyGen** | Custom avatar already created |
-| Voice | **ElevenLabs** | Peter's cloned voice |
-| Hosting | YouTube + embedded on blog | SEO benefits from embedded video |
-| Distribution | YouTube, LinkedIn, TikTok/Instagram | Multi-platform |
-
-#### Video Formats
-| Format | Length | Use Case |
-|--------|--------|----------|
-| Short-form | ~60 seconds | Social clips, hooks, TikTok/Reels |
-| Explainer | Up to 20 min | Full blog-to-video, YouTube |
-
-#### Video Style
-- **Primary**: Talking head with AI avatar (HeyGen)
-- **Enhancements**: Text on screen overlays
-- **Nice-to-have**: B-roll (TBD - explore auto-generation options)
-
-#### Planned Approach
-1. Extend post schema with video fields (videoUrl, videoStatus, videoThumbnail, videoDuration)
-2. Create script generation logic using existing post fields:
-   - `directAnswer` → Video hook/intro
-   - `tldr` → Key points/chapters
-   - `body` → Full narration content
-3. Build n8n workflow: trigger → extract content → call ElevenLabs API → call HeyGen API → store URL in Sanity
-
-#### Content-to-Script Mapping
-**Video-ready content fields already exist**:
-- `directAnswer`: 1-2 sentence hook (perfect for video intros)
-- `tldr`: Bullet points (natural script points)
-- `body`: Structured rich text with H2/H3 sections
-
-**Short-form (60s)**: Use `directAnswer` + 2-3 `tldr` points + CTA
-**Long-form (explainer)**: Full `body` content, section by section
-
-#### Open Questions
-- B-roll auto-generation approach (Pexels API? Runway? Stock footage matching?)
-- Aspect ratios: 16:9 for YouTube, 9:16 for TikTok/Reels - generate both?
-
-#### Research: LinkedIn Post Reference (Jan 2026)
-Someone automated their entire YouTube workflow with Claude Code in ~24 minutes, $25 in API fees.
-
-**Workflow ideas we could adapt:**
-
-1. **AI Thumbnail Generator**
-   - Uses MediaPipe to analyze face direction (yaw/pitch)
-   - Matches reference photos by Euclidean distance in pose space
-   - Face swaps using Gemini
-   - Key insight: face direction matters for avoiding uncanny results
-   - Generates 3 variations per run
-
-2. **Cross-Niche Outlier Finder** (for content ideas)
-   - Scrapes YouTube for high-performing videos in related niches
-   - Calculates outlier score: views ÷ channel average
-   - Fetches transcripts
-   - Generates title variants
-   - Outputs to Google Sheet
-
-3. **AI Video Editor**
-   - Removes silence gaps (0.5s threshold)
-   - Cuts mistakes via trigger words
-   - Audio enhancement + color grading
-   - Hardware acceleration (faster than Premiere)
-   - Auto-uploads to YouTube
-
-**Framework mentioned**: "Directive-orchestration-execution" - separates high-level instructions from Python scripts. Could apply this to our n8n workflows.
-
-**Takeaway**: These are Python scripts, not n8n. But the patterns are useful - especially the thumbnail approach and the outlier finder for content ideas.
+This repo does not describe the company. The documents that do live in the vault, one per subject, and `~/brain/system/which-document.md` names the right one. They win over anything written here or in the style guides in this folder. This repo is public: never copy their content into it.
 
 ---
 
-## Content Pipeline (Fully Operational)
+## Video
+
+There is no video work in this repo. The plan of January 2026 to turn posts into avatar videos is retired; git history has it (`CLAUDE.md` at `383a902`). How video is made now is described in the vault. The post schema still renders embedded videos (see Content Rendering).
+
+---
+
+## Content Pipeline (as built; switched off 18 Nov 2026)
+
+State and ids today: `~/brain/ops/n8n-automations.md`.
 
 ```
 Airtable (Draft) → "Generate Draft" button → n8n AI Content Generator → Airtable (Ready To Publish)
@@ -139,7 +74,8 @@ Airtable (Draft) → "Generate Draft" button → n8n AI Content Generator → Ai
 - [lib/ai/seoStructure.ts](lib/ai/seoStructure.ts) - AI content structuring with keywords
 - [app/(website)/post/sidebar/[slug]/page.js](app/(website)/post/sidebar/[slug]/page.js) - Full metadata + JSON-LD
 
-### Style Guides (MUST READ for content generation)
+### Style Guides (copies from when the blog was built; the vault wins)
+Read the vault's voice and writing files before writing anything new.
 - [BRAND_VOICE.md](BRAND_VOICE.md) - Diabol AI voice profile
 - [HUMAN_WRITING.md](HUMAN_WRITING.md) - Anti-AI writing patterns
 - [CONTENT_STYLE_GUIDE.md](CONTENT_STYLE_GUIDE.md) - Blog post structure
@@ -179,12 +115,9 @@ Key fields: Title, Description, Status (Draft/Ready To Publish/Done), Hook, Stor
 
 ---
 
-## Brand Voice Summary
+## Voice
 
-- **Personality**: Battle-tested operator sharing practical frameworks
-- **Tone**: Direct without being cold, data-driven but tells stories
-- **Key phrases**: "Here's what I've learned", specific numbers always
-- **AVOID**: Buzzwords (game-changing, revolutionary), hollow intensifiers (truly, incredibly), tricolons ("Build. Launch. Scale.")
+Owned by the brand documents in the vault (see Company facts). The old summary that stood here is in git history.
 
 ---
 
